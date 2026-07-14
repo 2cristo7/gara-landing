@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gara-citius-camelia.vercel.app/sitemap.xml

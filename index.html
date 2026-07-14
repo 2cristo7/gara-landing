@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script>document.documentElement.classList.add("js");</script>
+
+<!-- Primary meta -->
+<title>GARA · Predicción y análisis de complejos moleculares en la web</title>
+<meta name="description" content="GARA es el portal web que acerca la supercomputación a la biomedicina: predice y analiza estructuras de proteínas y complejos moleculares con AlphaFold2, ESMFold, OpenFold y Boltz sobre el CESGA FinisTerrae III. Sin terminales, sin colas, sin salir de la web." />
+<meta name="author" content="Javier Outeiriño Cortés, Hugo Gómez Randulfe, Pablo Pardo Cotos" />
+<meta name="keywords" content="AlphaFold, predicción de proteínas, complejos moleculares, estructura 3D, Mol*, pLDDT, PAE, ESMFold, OpenFold, Boltz, CESGA, bioinformática, supercomputación, biomedicina" />
+<link rel="canonical" href="https://gara-citius-camelia.vercel.app/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#111319" media="(prefers-color-scheme: dark)" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="GARA" />
+<meta property="og:title" content="GARA · Predicción y análisis de complejos moleculares en la web" />
+<meta property="og:description" content="Predice y analiza estructuras de proteínas y complejos moleculares con los mejores modelos de IA sobre el supercomputador CESGA FinisTerrae III. Sin terminales, sin colas, sin salir de la web." />
+<meta property="og:url" content="https://gara-citius-camelia.vercel.app/" />
+<meta property="og:locale" content="es_ES" />
+<meta property="og:image" content="https://gara-citius-camelia.vercel.app/assets/cap/02.png" />
+<meta property="og:image:width" content="1920" />
+<meta property="og:image:height" content="1080" />
+<meta property="og:image:alt" content="Visor 3D de GARA mostrando una proteína coloreada por confianza pLDDT junto a su matriz de error PAE." />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="GARA · Predicción y análisis de complejos moleculares" />
+<meta name="twitter:description" content="Supercomputación para biomedicina, desde el navegador. AlphaFold2, ESMFold, OpenFold y Boltz sobre CESGA FinisTerrae III." />
+<meta name="twitter:image" content="https://gara-citius-camelia.vercel.app/assets/cap/02.png" />
+<meta name="twitter:image:alt" content="Visor 3D de GARA con una proteína coloreada por pLDDT." />
+
+<!-- Icons -->
+<link rel="icon" href="assets/logo-mark.png" type="image/png" sizes="any" />
+<link rel="apple-touch-icon" href="assets/logo-mark.png" />
+<link rel="manifest" href="site.webmanifest" />
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="gara/landing.css" />
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "GARA",
+  "applicationCategory": "ScienceApplication",
+  "applicationSubCategory": "Bioinformática · predicción de estructuras moleculares",
+  "operatingSystem": "Web",
+  "url": "https://gara-citius-camelia.vercel.app/",
+  "description": "Portal web unificado para la predicción y análisis de complejos moleculares. Ejecuta AlphaFold2, ESMFold, OpenFold y Boltz sobre el supercomputador CESGA FinisTerrae III, con visor 3D en Mol* y métricas de confianza integradas.",
+  "inLanguage": "es",
+  "author": [
+    { "@type": "Person", "name": "Javier Outeiriño Cortés" },
+    { "@type": "Person", "name": "Hugo Gómez Randulfe" },
+    { "@type": "Person", "name": "Pablo Pardo Cotos" }
+  ],
+  "creator": {
+    "@type": "Organization",
+    "name": "Cátedra CAMELIA — USC · Plexus",
+    "url": "https://www.usc.gal/"
+  },
+  "featureList": [
+    "Predicción de estructuras de proteínas y complejos moleculares",
+    "Ejecución automatizada en el supercomputador CESGA FinisTerrae III",
+    "Visor 3D interactivo con Mol*",
+    "Métricas de confianza pLDDT, matriz PAE e integración AlphaMissense"
+  ]
+}
+</script>
+</head>
+<body>
+
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<!-- ============================ HEADER ============================ -->
+<header class="site-header" id="top">
+  <div class="site-header__inner">
+    <a class="brand" href="#top" aria-label="GARA — inicio">
+      <span class="brand__mark"><img src="assets/logo-mark.png" alt="" width="632" height="798" /></span>
+      <span class="brand__name" translate="no">GARA</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Principal">
+      <ul class="site-nav__list">
+        <li><a href="#reto">El reto</a></li>
+        <li><a href="#flujo">Cómo funciona</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#confianza">Confianza</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+      </ul>
+    </nav>
+
+    <div class="site-header__actions">
+      <a class="btn btn--ghost btn--sm site-header__demo" href="https://gara.bio" target="_blank" rel="noopener">Ver demo</a>
+      <button class="btn btn--primary btn--sm" type="button" data-open-contact>Solicitar acceso</button>
+      <button class="nav-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+        <span class="nav-toggle__bar" aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil" hidden>
+    <ul>
+      <li><a href="#reto">El reto</a></li>
+      <li><a href="#flujo">Cómo funciona</a></li>
+      <li><a href="#modelos">Modelos</a></li>
+      <li><a href="#confianza">Confianza</a></li>
+      <li><a href="#equipo">Equipo</a></li>
+      <li><a class="btn btn--ghost" href="https://gara.bio" target="_blank" rel="noopener">Ver demo</a></li>
+      <li><button class="btn btn--primary" type="button" data-open-contact>Solicitar acceso</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero" id="inicio" aria-labelledby="hero-title">
+    <!-- Fondo ambiental de marca: rejilla de puntos + cinta pLDDT + orbes -->
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__dots"></div>
+      <svg class="hero__ribbon" viewBox="0 0 640 620" preserveAspectRatio="xMidYMid slice" fill="none">
+        <defs>
+          <linearGradient id="plddtRibbon" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#0053d6" />
+            <stop offset="0.38" stop-color="#38b6ea" />
+            <stop offset="0.66" stop-color="#f5c518" />
+            <stop offset="1" stop-color="#ff7d45" />
+          </linearGradient>
+        </defs>
+        <path class="hero__ribbon-path" d="M-40 470 C 90 430 120 300 210 300 C 300 300 300 420 380 420 C 470 420 470 250 560 250 C 640 250 660 150 720 120" stroke="url(#plddtRibbon)" stroke-width="16" stroke-linecap="round" />
+      </svg>
+      <span class="hero__orb hero__orb--1"></span>
+      <span class="hero__orb hero__orb--2"></span>
+      <span class="hero__orb hero__orb--3"></span>
+    </div>
+
+    <div class="hero__grid">
+      <div class="hero__copy">
+        <p class="eyebrow" data-reveal>
+          <span class="eyebrow__dot" aria-hidden="true"></span>
+          Supercomputación para biomedicina
+        </p>
+        <h1 id="hero-title" class="hero__title">
+          <span class="hero__title-line" data-reveal data-reveal-delay="1">Predice y analiza</span>
+          <span class="hero__title-line grad-text" data-reveal data-reveal-delay="2">complejos moleculares</span>
+          <span class="hero__title-line" data-reveal data-reveal-delay="3">desde el navegador.</span>
+        </h1>
+        <p class="hero__lead lead" data-reveal data-reveal-delay="4">
+          <strong translate="no">GARA</strong> es el portal web unificado que ejecuta los mejores modelos de
+          predicción de estructura sobre el supercomputador CESGA FinisTerrae&nbsp;III.
+          Sin terminales, sin colas, sin salir de la web.
+        </p>
+        <div class="hero__cta" data-reveal data-reveal-delay="5">
+          <button class="btn btn--primary" type="button" data-open-contact>Solicitar acceso</button>
+          <a class="btn btn--ghost" href="https://gara.bio" target="_blank" rel="noopener">
+            Ver demo
+            <span class="btn__arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+        <dl class="hero__stats" data-reveal data-reveal-delay="6">
+          <div class="hero__stat">
+            <dd class="hero__stat-value"><span class="tnum">4</span></dd>
+            <dt class="hero__stat-label">Modelos de IA</dt>
+          </div>
+          <div class="hero__stat">
+            <dd class="hero__stat-value"><span class="tnum">0</span></dd>
+            <dt class="hero__stat-label">Terminales que abres</dt>
+          </div>
+          <div class="hero__stat">
+            <dd class="hero__stat-value hero__stat-value--sm" translate="no">FinisTerrae&nbsp;III</dd>
+            <dt class="hero__stat-label">Motor de cómputo</dt>
+          </div>
+        </dl>
+      </div>
+
+      <div class="hero__art" data-reveal data-reveal-delay="3">
+        <div class="hero__art-glow" aria-hidden="true"></div>
+        <div class="hero__window-float">
+          <div class="window window--hero">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title"><b translate="no">GARA</b> · visor</span>
+            </div>
+            <div class="video-slot">
+              <video
+                data-src="assets/video/inicio.mp4"
+                width="1920" height="1080"
+                muted loop playsinline preload="none"
+                aria-label="Grabación de la interfaz de GARA prediciendo y mostrando una estructura de proteína."></video>
+              <img class="video-slot__poster" src="assets/cap/02.png" alt="" width="1920" height="1080" loading="eager" fetchpriority="high" />
+            </div>
+          </div>
+          <span class="hero__badge" aria-hidden="true">
+            <span class="hero__badge-dot"></span> Estado en vivo
+          </span>
+          <div class="hero__conf-chip" aria-hidden="true">
+            <div class="hero__conf-top">
+              <span class="hero__conf-val grad-plddt tnum">53,19</span>
+              <span class="hero__conf-label mono">pLDDT<br />global</span>
+            </div>
+            <span class="hero__conf-bar"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="trust" data-reveal data-reveal-delay="5">
+      <span class="trust__label">Un proyecto del ecosistema</span>
+      <ul class="trust__logos">
+        <li><span class="trust__chip"><img src="assets/logos/camelia.png" alt="Cátedra CAMELIA" width="626" height="174" loading="lazy" /></span></li>
+        <li><span class="trust__chip"><img src="assets/logos/cesga.png" alt="CESGA — Centro de Supercomputación de Galicia" width="1290" height="331" loading="lazy" /></span></li>
+        <li><span class="trust__chip"><img src="assets/logos/citius.jpg" alt="CiTIUS — Centro Singular de Investigación en Tecnoloxías Intelixentes" width="1200" height="630" loading="lazy" /></span></li>
+        <li><span class="trust__chip"><img src="assets/logos/usc.png" alt="Universidade de Santiago de Compostela" width="1280" height="833" loading="lazy" /></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== EL RETO (why + bottleneck) ===================== -->
+  <section class="section" id="reto" aria-labelledby="reto-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-num">01 — El reto</span>
+        <h2 id="reto-title" class="section-title">Conocer la estructura&nbsp;3D es un pilar de la biomedicina. Poder hacerlo, no siempre.</h2>
+        <p class="lead section-head__lead">
+          La forma tridimensional de una proteína explica su función y su relación con enfermedades
+          y tratamientos. <strong>AlphaFold</strong> revolucionó la predicción; el problema ya no es
+          predecir, sino <strong>poder hacerlo</strong> sin fricción.
+        </p>
+      </header>
+
+      <div class="reto__grid">
+        <article class="reto__text">
+          <span class="pill pill--warn"><span class="pill__dot" aria-hidden="true"></span>El cuello de botella</span>
+          <h3 class="reto__subtitle">La potencia existe. La accesibilidad, no.</h3>
+          <p class="ink-2">
+            Para un investigador biomédico, predecir una estructura suele significar pelearse con
+            terminales de Linux, gestión de GPUs y sistemas de supercomputación.
+          </p>
+          <p class="ink-2">
+            Y los portales que ya existen son <strong>costosos, limitados</strong> o, simplemente,
+            no se adaptan al flujo de trabajo real de un laboratorio.
+          </p>
+        </article>
+
+        <figure class="terminal" aria-label="Ejemplo del flujo tradicional en una terminal de supercomputación">
+          <figcaption class="terminal__bar">
+            <span class="terminal__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span>investigador@ft3 — supercomputación</span>
+          </figcaption>
+          <pre class="terminal__body mono"><code><span class="c"># para usar AlphaFold hoy…</span>
+$ ssh usuario@ft3.cesga.es
+$ module load cesga/system alphafold/2.3.2
+$ sbatch --partition=gpu --gres=gpu:a100 run.slurm
+<span class="c">Submitted batch job 7191180</span>
+$ squeue -j 7191180 -h -o %T
+<span class="pr">PENDING</span> <span class="c">· Resources · esperando GPU…</span>
+<span class="err">✗ portales web: caros, limitados, ajenos al flujo real</span></code></pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== VENTAJAS ===================== -->
+  <section class="section section--tint" id="ventajas" aria-labelledby="ventajas-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-num">02 — El punto de partida</span>
+        <h2 id="ventajas-title" class="section-title">GARA no es un portal genérico más.</h2>
+        <p class="lead section-head__lead">
+          Nace de una infraestructura propia y del contacto directo con quien investiga.
+          Dos ventajas de salida.
+        </p>
+      </header>
+
+      <div class="cards-2">
+        <article class="feature-card" data-reveal>
+          <span class="feature-card__kicker" translate="no">Infraestructura · CESGA</span>
+          <h3 class="feature-card__title" translate="no">FinisTerrae&nbsp;III</h3>
+          <p class="ink-2">
+            Ejecutamos los modelos con <strong>más control, menos limitaciones externas y mayor
+            privacidad</strong> sobre los datos. La potencia de un supercomputador, sin intermediarios.
+          </p>
+        </article>
+        <article class="feature-card" data-reveal data-reveal-delay="1">
+          <span class="feature-card__kicker" translate="no">Investigación · CiMUS</span>
+          <h3 class="feature-card__title">Investigadores reales</h3>
+          <p class="ink-2">
+            El contacto con investigadores biomédicos del CiMUS permite <strong>adaptar la plataforma
+            a necesidades reales</strong>, no a casos de laboratorio.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FLUJO ===================== -->
+  <section class="section" id="flujo" aria-labelledby="flujo-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-num">03 — Cómo funciona</span>
+        <h2 id="flujo-title" class="section-title">Un flujo de principio a fin, sin tocar una terminal.</h2>
+        <p class="lead section-head__lead">
+          GARA busca, predice y sigue cada simulación. Tú describes qué quieres; la plataforma
+          se encarga del resto.
+        </p>
+      </header>
+
+      <ol class="flow">
+        <li class="flow__step" data-reveal>
+          <div class="flow__media">
+            <span class="flow__num" aria-hidden="true">01</span>
+            <div class="shot shot--tall">
+              <img src="assets/cap/biblioteca.png" alt="Biblioteca de proteínas de GARA con un buscador y resultados como Insulina, p53 o EGFR." width="340" height="670" loading="lazy" />
+            </div>
+          </div>
+          <div class="flow__body">
+            <h3 class="flow__title">Busca en la biblioteca</h3>
+            <p class="ink-2">Encuentra genes, proteínas o accesiones. Si la estructura ya existe en caché o en AlphaFold&nbsp;DB, la reutiliza y ahorra cómputo.</p>
+          </div>
+        </li>
+
+        <li class="flow__step" data-reveal data-reveal-delay="1">
+          <div class="flow__media">
+            <span class="flow__num" aria-hidden="true">02</span>
+            <div class="shot">
+              <img src="assets/cap/simulacion.png" alt="Formulario de simulación editable de GARA con secuencias FASTA, selección de motor y opciones avanzadas." width="696" height="622" loading="lazy" />
+            </div>
+          </div>
+          <div class="flow__body">
+            <h3 class="flow__title">Configura y envía</h3>
+            <p class="ink-2">Pega una entidad o complejo en FASTA, JSON, CCD o SMILES, elige el motor y envía. GARA orquesta el trabajo en las colas del CESGA por ti.</p>
+          </div>
+        </li>
+
+        <li class="flow__step flow__step--status" data-reveal data-reveal-delay="2">
+          <div class="flow__media">
+            <span class="flow__num" aria-hidden="true">03</span>
+            <div class="status-card" id="sd-card">
+              <p class="status-card__title mono">Estado del trabajo</p>
+              <div class="status-card__row">
+                <span class="status-card__dot active" id="sd-dot" aria-hidden="true"></span>
+                <strong class="status-card__label mono" id="sd-label">Buscando</strong>
+              </div>
+              <div class="status-card__track" role="progressbar" aria-label="Progreso del trabajo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="sd-track">
+                <div class="status-card__fill" id="sd-fill" style="width:25%"><span class="status-card__shimmer" aria-hidden="true"></span></div>
+              </div>
+              <p class="status-card__hint" id="sd-hint">Buscando en caché local y biblioteca AlphaFold&nbsp;DB…</p>
+              <p class="status-card__detail mono" id="sd-detail" hidden></p>
+              <p class="status-card__job mono" id="sd-job">Job: GARA-CESGA-8F21A9</p>
+            </div>
+          </div>
+          <div class="flow__body">
+            <h3 class="flow__title">Sigue el estado en vivo</h3>
+            <p class="ink-2">Del envío a la cola, de la GPU al resultado. Estado en tiempo real y métricas listas en el mismo visor. Sin salir de la web.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===================== MODELOS ===================== -->
+  <section class="section section--dark" id="modelos" aria-labelledby="modelos-title">
+    <div class="container">
+      <header class="section-head" data-reveal>
+        <span class="section-num">04 — Los motores</span>
+        <h2 id="modelos-title" class="section-title">Los mejores modelos del mercado, en un clic.</h2>
+        <p class="lead section-head__lead">
+          GARA elige o te deja elegir el motor adecuado para cada problema —de proteínas aisladas a
+          complejos con ADN, ARN o ligandos.
+        </p>
+      </header>
+
+      <ul class="models">
+        <li class="model" data-reveal style="--c: var(--plddt-vh)">
+          <span class="model__dot" aria-hidden="true"></span>
+          <h3 class="model__name" translate="no">AlphaFold2</h3>
+          <p class="model__role">Referencia en predicción monomérica</p>
+          <p class="ink-2">El estándar de oro para estructuras de proteínas individuales de alta fiabilidad.</p>
+        </li>
+        <li class="model" data-reveal data-reveal-delay="1" style="--c: var(--plddt-h)">
+          <span class="model__dot" aria-hidden="true"></span>
+          <h3 class="model__name" translate="no">ESMFold</h3>
+          <p class="model__role">Predicción ultrarrápida</p>
+          <p class="ink-2">Basado en modelos de lenguaje de proteínas: resultados en segundos, sin alineamientos.</p>
+        </li>
+        <li class="model" data-reveal data-reveal-delay="2" style="--c: var(--plddt-m)">
+          <span class="model__dot" aria-hidden="true"></span>
+          <h3 class="model__name" translate="no">OpenFold</h3>
+          <p class="model__role">Alternativa abierta y flexible</p>
+          <p class="ink-2">Implementación abierta y reentrenable, ideal para adaptar el pipeline a cada grupo.</p>
+        </li>
+        <li class="model model--featured" data-reveal data-reveal-delay="3" style="--c: var(--plddt-l)">
+          <span class="model__dot" aria-hidden="true"></span>
+          <h3 class="model__name" translate="no">Boltz</h3>
+          <p class="model__role">Complejos e interacciones</p>
+          <p class="ink-2">Va más allá de proteínas aisladas: interacciones con ADN, ARN y ligandos.</p>
+          <span class="model__tag">Complejos moleculares</span>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===================== VISOR ===================== -->
+  <section class="section" id="visor" aria-labelledby="visor-title">
+    <div class="container">
+      <div class="split split--media-left">
+        <div class="split__media" data-reveal>
+          <div class="window">
+            <div class="window__bar">
+              <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="window__title"><b translate="no">GARA</b> · Mol*</span>
+            </div>
+            <img src="assets/cap/03.png" alt="Visor 3D de GARA mostrando una proteína a nivel atómico con iluminación de estudio." width="1920" height="1080" loading="lazy" />
+          </div>
+          <div class="chip chip--float" aria-hidden="true">
+            <img src="assets/cap/15.png" alt="" width="290" height="426" loading="lazy" />
+          </div>
+        </div>
+        <div class="split__text">
+          <span class="section-num" data-reveal>05 — El visor</span>
+          <h2 id="visor-title" class="section-title section-title--sm" data-reveal data-reveal-delay="1">Un visor 3D interactivo, en Mol*.</h2>
+          <p class="lead lead--sm" data-reveal data-reveal-delay="2">
+            Rota, mide, cambia la representación y la coloración. Del cartoon a los átomos,
+            del pLDDT a la carga electrostática.
+          </p>
+          <ul class="feature-list" data-reveal data-reveal-delay="3">
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b>Representaciones:</b> cintas, superficie, esferas, licorice y malla.</span></li>
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b>Análisis:</b> distancias, contactos, puentes de hidrógeno y regiones flexibles.</span></li>
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b>Entorno:</b> iluminación de estudio, ambient occlusion y render en 4K.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CONFIANZA ===================== -->
+  <section class="section section--tint" id="confianza" aria-labelledby="confianza-title">
+    <div class="container">
+      <div class="split">
+        <div class="split__text">
+          <span class="section-num" data-reveal>06 — La confianza</span>
+          <h2 id="confianza-title" class="section-title section-title--sm" data-reveal data-reveal-delay="1">Resultados que puedes auditar.</h2>
+          <p class="lead lead--sm" data-reveal data-reveal-delay="2">
+            Una predicción sin contexto de confianza no sirve. GARA la acompaña de métricas claras
+            y trazables.
+          </p>
+          <ul class="feature-list" data-reveal data-reveal-delay="3">
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b translate="no">pLDDT</b> por residuo y global, con la escala de color de AlphaFold.</span></li>
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b>Matriz PAE</b> para leer la fiabilidad relativa entre dominios.</span></li>
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b translate="no">AlphaMissense</b> integrado para el impacto de mutaciones.</span></li>
+            <li><span class="feature-list__b" aria-hidden="true"></span><span><b>Distancias, pI y carga</b>, con exportación de resultados en PDB, PNG y PDF.</span></li>
+          </ul>
+        </div>
+
+        <div class="conf-card" data-reveal data-reveal-delay="1">
+          <div class="conf-card__head">
+            <span class="conf-card__value grad-plddt tnum">53,19</span>
+            <span class="conf-card__meta">
+              <span class="mono" translate="no">pLDDT global</span>
+              <span class="mono muted">Confianza moderada</span>
+            </span>
+          </div>
+          <div class="plddt-bar" aria-hidden="true"></div>
+          <div class="plddt-scale" aria-hidden="true"><span>Muy baja</span><span>Baja</span><span>Alta</span><span>Muy alta</span></div>
+          <img class="conf-card__pae" src="assets/cap/pae.png" alt="Matriz de error PAE: la diagonal en azul indica bajo error y las regiones en rojo, alto error entre residuos." width="305" height="299" loading="lazy" />
+          <span class="mono muted conf-card__cap">Matriz PAE · azul = bajo error</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ROADMAP ===================== -->
+  <section class="section" id="roadmap" aria-labelledby="roadmap-title">
+    <div class="container container--narrow center">
+      <header class="section-head section-head--center" data-reveal>
+        <span class="section-num">07 — Lo que viene</span>
+        <h2 id="roadmap-title" class="section-title">Esto no es el final. Es la base.</h2>
+        <p class="lead section-head__lead section-head__lead--center">
+          Siguiente paso: <strong>validar con usuarios reales del CiMUS</strong>. Y cerca de
+          <span class="tnum">70</span> funcionalidades de IA y bioinformática en camino para adaptar
+          GARA al contexto de cada grupo. Dos piezas ya en el horizonte.
+        </p>
+      </header>
+
+      <div class="cards-2 roadmap__grid">
+        <div class="window window--mock" data-reveal>
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title"><b translate="no">GARA</b> · edición</span>
+          </div>
+          <div class="mock">
+            <p class="mock__eyebrow">Sustitución de residuo · rotámeros</p>
+            <div class="mock__swap">
+              <span class="res">LEU</span>
+              <span class="mock__arrow" aria-hidden="true">→</span>
+              <span class="res res--to">ARG <i aria-hidden="true">▾</i></span>
+              <span class="mock__pos mono">posición 128</span>
+            </div>
+            <div class="mock__rot">
+              <div class="rot rot--best"><span class="mono">χ₁ 62° · χ₂ 180°</span><span class="tag tag--ok">óptimo</span></div>
+              <div class="rot"><span class="mono">χ₁ −65° · χ₂ 65°</span></div>
+              <div class="rot rot--clash"><span class="mono">χ₁ 180° · χ₂ −60°</span><span class="tag tag--clash">choque estérico</span></div>
+            </div>
+            <p class="mock__foot mono">Criba de mutaciones sin relanzar la predicción en CESGA.</p>
+          </div>
+        </div>
+
+        <div class="window window--mock" data-reveal data-reveal-delay="1">
+          <div class="window__bar">
+            <span class="window__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="window__title"><b translate="no">GARA</b> · edición</span>
+          </div>
+          <div class="mock">
+            <p class="mock__eyebrow">Postraduccionales · SER 32</p>
+            <div class="ptm">
+              <div class="ptm__row ptm--on"><span class="ptm__name">Fosforilación</span><span class="ptm__grp mono">+PO₃</span><span class="switch switch--on" role="img" aria-label="Activada"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Acetilación</span><span class="ptm__grp mono">+COCH₃</span><span class="switch" role="img" aria-label="Desactivada"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Metilación</span><span class="ptm__grp mono">+CH₃</span><span class="switch" role="img" aria-label="Desactivada"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Ubiquitinación</span><span class="ptm__grp mono">+Ub</span><span class="switch" role="img" aria-label="Desactivada"></span></div>
+            </div>
+            <p class="mock__foot mono">Modela el estado biológico real de la proteína.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== ACCESO / CTA ===================== -->
+  <section class="cta-band" id="acceso" aria-labelledby="cta-title">
+    <div class="container center">
+      <img class="cta-band__mark" src="assets/logo-mark.png" alt="" width="632" height="798" data-reveal loading="lazy" />
+      <h2 id="cta-title" class="cta-band__title" data-reveal data-reveal-delay="1">Acerca la supercomputación a tu laboratorio.</h2>
+      <p class="lead cta-band__lead" data-reveal data-reveal-delay="2">
+        Estamos validando GARA con grupos de investigación biomédica. Si trabajas con estructura de
+        proteínas o complejos moleculares, hablemos.
+      </p>
+      <div class="hero__cta hero__cta--center" data-reveal data-reveal-delay="3">
+        <button class="btn btn--primary btn--lg" type="button" data-open-contact>Solicitar acceso</button>
+        <a class="btn btn--ghost btn--lg" href="https://gara.bio" target="_blank" rel="noopener">Ver demo</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== EQUIPO ===================== -->
+  <section class="section section--dark" id="equipo" aria-labelledby="equipo-title">
+    <div class="container">
+      <header class="section-head section-head--center" data-reveal>
+        <span class="section-num">08 — El equipo</span>
+        <h2 id="equipo-title" class="section-title">Hecho en Galicia, para la ciencia.</h2>
+      </header>
+
+      <ul class="team">
+        <li class="member" data-reveal>
+          <span class="member__av" aria-hidden="true">JO</span>
+          <h3 class="member__name">Javier Outeiriño Cortés</h3>
+        </li>
+        <li class="member" data-reveal data-reveal-delay="1">
+          <span class="member__av" aria-hidden="true">HG</span>
+          <h3 class="member__name">Hugo Gómez Randulfe</h3>
+        </li>
+        <li class="member" data-reveal data-reveal-delay="2">
+          <span class="member__av" aria-hidden="true">PP</span>
+          <h3 class="member__name">Pablo Pardo Cotos</h3>
+        </li>
+      </ul>
+
+      <div class="eco" data-reveal data-reveal-delay="2">
+        <span class="eco__label">Ecosistema</span>
+        <ul class="eco__logos">
+          <li><span class="trust__chip trust__chip--camelia"><img src="assets/logos/camelia.png" alt="Cátedra CAMELIA — USC · Plexus" width="626" height="174" loading="lazy" /></span></li>
+          <li><span class="trust__chip"><img src="assets/logos/cesga.png" alt="CESGA — Centro de Supercomputación de Galicia" width="1290" height="331" loading="lazy" /></span></li>
+          <li><span class="trust__chip"><img src="assets/logos/citius.jpg" alt="CiTIUS — Centro Singular de Investigación en Tecnoloxías Intelixentes" width="1200" height="630" loading="lazy" /></span></li>
+          <li><span class="trust__chip"><img src="assets/logos/usc.png" alt="Universidade de Santiago de Compostela" width="1280" height="833" loading="lazy" /></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============================ FOOTER ============================ -->
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="brand" href="#top" aria-label="GARA — inicio">
+        <span class="brand__mark"><img src="assets/logo-mark.png" alt="" width="632" height="798" /></span>
+        <span class="brand__name" translate="no">GARA</span>
+      </a>
+      <p class="site-footer__tagline">Predicción y análisis de complejos moleculares.<br />Supercomputación para biomedicina, desde el navegador.</p>
+    </div>
+    <nav class="site-footer__nav" aria-label="Pie de página">
+      <h2 class="site-footer__heading">Plataforma</h2>
+      <ul>
+        <li><a href="#reto">El reto</a></li>
+        <li><a href="#flujo">Cómo funciona</a></li>
+        <li><a href="#modelos">Modelos</a></li>
+        <li><a href="#confianza">Confianza</a></li>
+        <li><a href="#roadmap">Lo que viene</a></li>
+      </ul>
+    </nav>
+    <nav class="site-footer__nav" aria-label="Recursos">
+      <h2 class="site-footer__heading">Recursos</h2>
+      <ul>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="https://gara.bio" target="_blank" rel="noopener">Ver demo</a></li>
+        <li><a href="/presentacion">Presentación</a></li>
+        <li><button class="site-footer__link-btn" type="button" data-open-contact>Solicitar acceso</button></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container site-footer__bottom">
+    <p class="mono">© <span class="tnum">2026</span> GARA · Cátedra CAMELIA — USC · Plexus</p>
+    <p class="mono muted">FinisTerrae&nbsp;III · CESGA · CiTIUS · CiMUS</p>
+  </div>
+</footer>
+
+<!-- ============================ DIÁLOGO DE CONTACTO ============================ -->
+<dialog class="contact" id="contact-dialog" aria-labelledby="contact-title">
+  <div class="contact__panel">
+    <button class="contact__close" type="button" data-close-contact aria-label="Cerrar formulario">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+
+    <span class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Solicitar acceso</span>
+    <h2 class="contact__title" id="contact-title">Cuéntanos sobre tu investigación.</h2>
+    <p class="contact__lead">Estamos validando GARA con grupos biomédicos. Déjanos tus datos y te escribimos.</p>
+
+    <form class="contact__form" id="contact-form" action="https://formsubmit.co/pablo.pardo.cotos@rai.usc.es" method="POST" novalidate>
+      <!-- Configuración FormSubmit -->
+      <input type="hidden" name="_subject" value="Nueva solicitud de acceso a GARA" />
+      <input type="hidden" name="_captcha" value="false" />
+      <input type="hidden" name="_template" value="table" />
+      <!-- Trampa antispam (debe quedar vacía) -->
+      <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" class="contact__honey" />
+
+      <div class="contact__row">
+        <div class="field">
+          <label for="cf-name">Nombre</label>
+          <input id="cf-name" name="Nombre" type="text" autocomplete="name" required placeholder="Nombre y apellidos" />
+        </div>
+        <div class="field">
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="Email" type="email" inputmode="email" autocomplete="email" spellcheck="false" required placeholder="tu@universidad.es" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="cf-org">Grupo o institución <span class="field__opt">(opcional)</span></label>
+        <input id="cf-org" name="Institución" type="text" autocomplete="organization" placeholder="Laboratorio, cátedra o centro" />
+      </div>
+
+      <div class="field">
+        <label for="cf-msg">¿En qué trabajas?</label>
+        <textarea id="cf-msg" name="Mensaje" rows="4" required placeholder="Cuéntanos qué proteínas o complejos estudias y cómo te ayudaría GARA…"></textarea>
+      </div>
+
+      <button class="btn btn--primary btn--lg contact__submit" type="submit">Enviar solicitud</button>
+      <p class="contact__status" id="contact-status" role="status" aria-live="polite"></p>
+      <p class="contact__fine mono">Tus datos solo se usan para responderte. Sin spam.</p>
+    </form>
+  </div>
+</dialog>
+
+<script src="gara/landing.js" defer></script>
+</body>
+</html>

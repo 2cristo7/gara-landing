@@ -1,0 +1,19 @@
+{
+  "name": "GARA — Predicción y análisis de complejos moleculares",
+  "short_name": "GARA",
+  "description": "Portal web unificado para predecir y analizar estructuras de proteínas y complejos moleculares sobre el supercomputador CESGA FinisTerrae III.",
+  "lang": "es",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#e11d24",
+  "icons": [
+    {
+      "src": "/assets/logo-mark.png",
+      "sizes": "632x798",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

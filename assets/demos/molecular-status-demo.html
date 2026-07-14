@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Estado de procesamiento molecular — GARA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    display: block;
+    min-height: auto;
+    background: #ffffff;
+    font-family: "Lato", "Segoe UI", system-ui, sans-serif;
+    padding: 0;
+  }
+
+  /* ── card ── */
+  .molecular-status {
+    --state-color: #60a5fa;
+    --state-bg: #f8fafc;
+    --state-border: #e2e8f0;
+
+    width: 100%;
+    padding: 12px;
+    color: #0f172a;
+    background: var(--state-bg);
+    border: 1px solid var(--state-border);
+    border-radius: 0;
+    box-shadow: 0 1px 2px rgb(15 23 42 / 0.05);
+    font-family: "Lato", "Segoe UI", system-ui, sans-serif;
+    transition: background-color 250ms ease, border-color 250ms ease;
+    animation: card-enter 400ms ease-out both;
+  }
+
+  .molecular-status.is-completed {
+    animation: card-enter 400ms ease-out both, completed-flash 450ms ease-out;
+  }
+
+  /* ── title ── */
+  .molecular-status__title {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* ── status line ── */
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .status-line strong {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .status-dot {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
+    border-radius: 999px;
+    background: var(--state-color);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--state-color) 60%, transparent);
+    transition: background-color 250ms ease;
+  }
+
+  .status-dot.is-active {
+    animation: status-pulse 1.8s ease-in-out infinite;
+  }
+
+  /* ── progress ── */
+  .progress-track {
+    width: 100%;
+    height: 4px;
+    margin-bottom: 8px;
+    overflow: hidden;
+    background: #e2e8f0;
+  }
+
+  .progress-fill {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    background: var(--state-color);
+    transition: width 700ms ease-in-out, background-color 250ms ease;
+  }
+
+  .progress-shimmer {
+    display: none;
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 30%;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.45), transparent);
+  }
+
+  .progress-fill.has-shimmer .progress-shimmer {
+    display: block;
+    animation: progress-shimmer 1.8s ease-in-out infinite;
+  }
+
+  /* ── text rows ── */
+  .status-hint {
+    min-height: 16px;
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 16px;
+  }
+
+  .status-detail {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 12px;
+  }
+
+  .job-id {
+    margin-top: 4px;
+    overflow: hidden;
+    color: #cbd5e1;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 10px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* ── text transition helpers ── */
+  .text-out { opacity: 0; transition: opacity 120ms ease; }
+  .text-in  { animation: content-enter 220ms ease-out both; }
+
+  /* ── keyframes ── */
+  @keyframes card-enter {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes content-enter {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes status-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%       { opacity: 0.55; transform: scale(0.82); }
+  }
+
+  @keyframes progress-shimmer {
+    from { transform: translateX(-120%); }
+    to   { transform: translateX(320%); }
+  }
+
+  @keyframes completed-flash {
+    0%, 100% { box-shadow: 0 1px 2px rgb(15 23 42 / 0.05); }
+    50%       { box-shadow: 0 0 0 3px rgb(34 197 94 / 0.18); }
+  }
+
+  /* ── fade-out for loop reset ── */
+  .molecular-status.is-fading {
+    opacity: 0;
+    transition: opacity 300ms ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .molecular-status,
+    .molecular-status.is-completed,
+    .status-dot.is-active,
+    .progress-fill,
+    .progress-fill.has-shimmer .progress-shimmer {
+      animation: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<section
+  class="molecular-status"
+  id="mol-status"
+  aria-live="polite"
+  aria-label="Estado de procesamiento"
+>
+  <h2 class="molecular-status__title">Estado del trabajo</h2>
+
+  <div class="status-line">
+    <span class="status-dot is-active" id="mol-dot" aria-hidden="true"></span>
+    <strong id="mol-label"></strong>
+  </div>
+
+  <div
+    class="progress-track"
+    role="progressbar"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    id="mol-track"
+  >
+    <div class="progress-fill" id="mol-fill">
+      <span class="progress-shimmer"></span>
+    </div>
+  </div>
+
+  <p class="status-hint" id="mol-hint"></p>
+  <p class="status-detail" id="mol-detail" hidden></p>
+  <p class="job-id" id="mol-jobid">Job: GARA-CESGA-8F21A9</p>
+</section>
+
+<script>
+(function () {
+  const STATES = {
+    RESOLVING: {
+      label: "BUSCANDO",
+      hint:  "Buscando en caché local y biblioteca AlphaFold DB…",
+      progress: 25,
+      color:  "#60a5fa",
+      bg:     "#f8fafc",
+      border: "#e2e8f0",
+      active: true,
+      detail: null,
+    },
+    PENDING_SUBMITTING: {
+      label: "ENVIANDO",
+      hint:  "Enviando trabajo al clúster CESGA…",
+      progress: 33,
+      color:  "#fbbf24",
+      bg:     "#f8fafc",
+      border: "#e2e8f0",
+      active: true,
+      detail: null,
+    },
+    PENDING_QUEUED: {
+      label: "EN COLA",
+      hint:  "Trabajo en cola, esperando recursos CESGA…",
+      progress: 50,
+      color:  "#fbbf24",
+      bg:     "#f8fafc",
+      border: "#e2e8f0",
+      active: true,
+      detail: "Inicio estimado en 4 min",
+    },
+    RUNNING: {
+      label: "EJECUTANDO",
+      hint:  "Predicción del complejo ejecutándose en CESGA…",
+      progress: 75,
+      color:  "#e31e24",
+      bg:     "#f8fafc",
+      border: "#e2e8f0",
+      active: true,
+      detail: "Ejecutando: 00:03:42",
+    },
+    COMPLETED: {
+      label: "COMPLETADO",
+      hint:  "Predicción completada. La estructura ya está disponible.",
+      progress: 100,
+      color:  "#22c55e",
+      bg:     "#ecfdf5",
+      border: "#a7f3d0",
+      active: false,
+      detail: null,
+    },
+  };
+
+  const SEQUENCE = [
+    { state: "RESOLVING",          duration: 2000 },
+    { state: "PENDING_SUBMITTING", duration: 1800 },
+    { state: "PENDING_QUEUED",     duration: 2400 },
+    { state: "RUNNING",            duration: 4300 },
+    { state: "COMPLETED",          duration: 1500 },
+  ];
+
+  const card   = document.getElementById("mol-status");
+  const dot    = document.getElementById("mol-dot");
+  const label  = document.getElementById("mol-label");
+  const fill   = document.getElementById("mol-fill");
+  const track  = document.getElementById("mol-track");
+  const hint   = document.getElementById("mol-hint");
+  const detail = document.getElementById("mol-detail");
+
+  function applyState(key) {
+    const cfg = STATES[key];
+
+    // CSS custom properties → card background + border transition
+    card.style.setProperty("--state-color", cfg.color);
+    card.style.setProperty("--state-bg",    cfg.bg);
+    card.style.setProperty("--state-border", cfg.border);
+
+    // Dot
+    dot.style.background = cfg.color;
+    dot.classList.toggle("is-active", cfg.active);
+
+    // Label (fade in)
+    label.textContent = cfg.label;
+    label.classList.remove("text-in");
+    void label.offsetWidth; // reflow
+    label.classList.add("text-in");
+
+    // Progress bar
+    fill.style.width = cfg.progress + "%";
+    fill.classList.toggle("has-shimmer", key === "RUNNING");
+    track.setAttribute("aria-valuenow", cfg.progress);
+
+    // Hint (fade in)
+    hint.textContent = cfg.hint;
+    hint.classList.remove("text-in");
+    void hint.offsetWidth;
+    hint.classList.add("text-in");
+
+    // Detail line
+    if (cfg.detail) {
+      detail.textContent = cfg.detail;
+      detail.removeAttribute("hidden");
+    } else {
+      detail.setAttribute("hidden", "");
+    }
+
+    // Completed state
+    card.classList.toggle("is-completed", key === "COMPLETED");
+  }
+
+  // ── autoplay loop ──
+  let step = 0;
+
+  function next() {
+    applyState(SEQUENCE[step].state);
+
+    const isLast = step === SEQUENCE.length - 1;
+
+    if (isLast) {
+      // Hold COMPLETED 2 s, then fade out and restart
+      setTimeout(() => {
+        card.classList.add("is-fading");
+        setTimeout(() => {
+          card.classList.remove("is-fading", "is-completed");
+          // re-trigger card-enter
+          card.style.animation = "none";
+          void card.offsetWidth;
+          card.style.animation = "";
+          step = 0;
+          applyState(SEQUENCE[step].state);
+          setTimeout(next, SEQUENCE[step].duration);
+        }, 300);
+      }, 2000);
+      return;
+    }
+
+    setTimeout(() => {
+      step++;
+      next();
+    }, SEQUENCE[step].duration);
+  }
+
+  // Kick off after card entrance animation (400 ms)
+  setTimeout(next, 400);
+})();
+</script>
+</body>
+</html>

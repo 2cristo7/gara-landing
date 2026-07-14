@@ -1,0 +1,8 @@
+.vercel
+.agents
+.claude
+.thumbnail
+skills-lock.json
+uploads/
+node_modules/
+.DS_Store

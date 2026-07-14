@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GARA — Predicción y análisis de complejos moleculares</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter+Tight:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="gara/styles.css" />
+</head>
+<body>
+
+<!-- ============================ TOP BAR ============================ -->
+<header class="topbar">
+  <a class="brand" href="#inicio" aria-label="GARA — inicio">
+    <span class="brand__mark"><img src="assets/logo-mark.png" alt="" /></span>
+    <span class="name">GARA</span>
+  </a>
+  <span class="tag">
+</span>
+</header>
+
+<!-- ============================ NAV PROGRESO ============================ -->
+<nav class="progress-nav" aria-label="Secciones"></nav>
+
+<main>
+
+  <!-- ===================== 1 · HERO ===================== -->
+  <section class="panel hero" id="inicio" data-flow="inicio" data-label="Inicio">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner hero__inner">
+      <div class="col stack" style="--s:1.6rem">
+        <h1 class="wordmark" data-reveal data-delay="1" aria-label="GARA"></h1>
+        <p class="lead sub" data-reveal data-delay="2">El portal web unificado para la <strong>predicción y análisis de complejos moleculares</strong>. Sin terminales, sin colas, sin salir de la web.</p>
+      </div>
+      <div class="hero__art" data-reveal data-delay="3">
+        <div class="window window--app">
+          <div class="window__bar">
+            <span class="window__dots"><i></i><i></i><i></i></span>
+            <span class="window__title"><b>GARA</b></span>
+          </div>
+          <div class="video-slot video-slot--cover">
+            <video data-src="assets/video/inicio.mp4" muted loop playsinline preload="metadata"></video>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 2 · ESTRUCTURA ===================== -->
+  <section class="panel" id="estructura" data-flow="estructura" data-label="Estructura">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner split split--text-first">
+      <div class="col stack" style="--s:1.05rem">
+        <span class="section-num" data-reveal>01 — El porqué</span>
+        <h2 class="fs-h2" data-reveal data-delay="1" style="font-size:var(--fs-h2)">Conocer la estructura 3D es un pilar de la biomedicina.</h2>
+        <p class="lead" data-reveal data-delay="2">La forma tridimensional de una proteína explica su función y su relación con enfermedades y tratamientos.</p>
+        <p data-reveal data-delay="3" class="ink-2">Herramientas como <strong>AlphaFold</strong> han revolucionado el campo: hoy se predicen estructuras que antes exigían años de cristalografía. El problema ya no es predecir. Es <strong>poder hacerlo</strong>.</p>
+      </div>
+      <div class="js-node window window--shot" data-reveal data-delay="2">
+        <div class="window__bar">
+          <span class="window__dots"><i></i><i></i><i></i></span>
+          <span class="window__title"><b>GARA</b></span>
+        </div>
+        <img src="assets/cap/02.png" alt="Visor 3D de GARA mostrando una proteína coloreada por confianza pLDDT" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 3 · BARRERA ===================== -->
+  <section class="panel" id="barrera" data-flow="barrera" data-label="Barrera">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner split">
+      <div class="js-node terminal" data-reveal>
+        <div class="terminal__bar"><i></i><i></i><i></i><span>investigador@ft3 — supercomputación</span></div>
+        <div class="terminal__body mono">
+          <div><span class="c"># para usar AlphaFold hoy…</span></div>
+          <div>$ ssh usuario@ft3.cesga.es</div>
+          <div>$ module load cesga/system alphafold/2.3.2</div>
+          <div>$ sbatch --partition=gpu --gres=gpu:a100 run.slurm</div>
+          <div><span class="c">Submitted batch job 7191180</span></div>
+          <div>$ squeue -j 7191180 -h -o %T</div>
+          <div><span class="pr">PENDING</span> <span class="c">· Resources · esperando GPU…</span></div>
+          <div><span class="err">✗ portales web: caros, limitados, ajenos al flujo real</span></div>
+        </div>
+      </div>
+      <div class="col stack">
+        <span class="section-num" data-reveal>02 — El cuello de botella</span>
+        <h2 data-reveal data-delay="1" style="font-size:var(--fs-h2)">La potencia existe. La accesibilidad, no.</h2>
+        <p class="lead" data-reveal data-delay="2">Para un investigador biomédico, predecir una estructura suele significar pelearse con terminales de Linux, gestión de GPUs y sistemas de supercomputación.</p>
+        <p data-reveal data-delay="3" class="ink-2">Y los portales que ya existen son <strong>costosos, limitados</strong> o, simplemente, no se adaptan al flujo de trabajo real de un laboratorio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 4 · OPORTUNIDAD ===================== -->
+  <section class="panel" id="oportunidad" data-flow="oportunidad" data-label="Oportunidad">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner split split--text-first">
+      <div class="col stack">
+        <span class="section-num" data-reveal>03 — El punto de partida</span>
+        <h2 data-reveal data-delay="1" style="font-size:var(--fs-h2)">GARA parte con dos ventajas.</h2>
+        <p class="lead" data-reveal data-delay="2">No es un portal genérico más. Nace de una infraestructura propia y del contacto directo con quien investiga.</p>
+      </div>
+      <div class="stack" style="--s:1rem">
+        <div class="js-node node-card" data-reveal data-delay="2">
+          <span class="kicker">Infraestructura · CESGA</span>
+          <h3>FinisTerrae III</h3>
+          <p class="ink-2">Ejecutamos los modelos con <strong>más control, menos limitaciones externas y mayor privacidad</strong> sobre los datos. La potencia de un supercomputador, sin intermediarios.</p>
+        </div>
+        <div class="node-card" data-reveal data-delay="3">
+          <span class="kicker">Investigación · CiMUS</span>
+          <h3>Investigadores reales</h3>
+          <p class="ink-2">El contacto con investigadores biomédicos del CiMUS permite <strong>adaptar la plataforma a necesidades reales</strong>, no a casos de laboratorio.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 5 · FLUJO + MODELOS ===================== -->
+  <section class="panel" id="flujo" data-flow="flujo" data-label="Flujo">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner flujo-v2">
+      <header class="flujo-head">
+        <div class="flujo-head__title">
+          <span class="section-num" data-reveal>04 — Cómo funciona</span>
+          <h2 data-reveal data-delay="1" style="font-size:clamp(1.5rem,1rem+1.4vw,2.1rem);margin-top:.2rem">Un flujo de principio a fin.</h2>
+        </div>
+        <p class="lead lead--sm flujo-head__lead" data-reveal data-delay="2">GARA busca, predice y sigue cada simulación — sin tocar una terminal.</p>
+        <div class="model-pills flujo-head__pills" data-reveal data-delay="2">
+          <span class="mpill" style="--c:var(--plddt-vh)">AlphaFold2</span>
+          <span class="mpill" style="--c:var(--plddt-h)">ESMFold</span>
+          <span class="mpill" style="--c:var(--plddt-m)">OpenFold</span>
+          <span class="mpill" style="--c:var(--plddt-l)">Boltz</span>
+        </div>
+      </header>
+      <div class="flujo-visuals">
+        <figure class="vfig" data-reveal data-delay="2">
+          <span class="vstep"><b>01</b> Busca en la biblioteca</span>
+          <div class="cap-frame cap-frame--fill"><img src="assets/cap/biblioteca.png" alt="Biblioteca de proteínas en GARA" /></div>
+        </figure>
+        <figure class="vfig" data-reveal data-delay="3">
+          <span class="vstep"><b>02</b> Configura y envía</span>
+          <div class="cap-frame cap-frame--fill"><img src="assets/cap/simulacion.png" alt="Formulario de simulación editable en GARA" /></div>
+        </figure>
+        <figure class="vfig vfig--status" data-reveal data-delay="4">
+          <span class="vstep"><b>03</b> Sigue el estado en vivo</span>
+          <div class="vstatus">
+            <div class="sd-card" id="sd-card" aria-live="polite">
+              <p class="sd-title mono">Estado del trabajo</p>
+              <div class="sd-row"><span class="sd-dot active" id="sd-dot"></span><strong class="sd-label" id="sd-label">BUSCANDO</strong></div>
+              <div class="sd-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" id="sd-track"><div class="sd-fill" id="sd-fill" style="width:25%"><span class="sd-shimmer" aria-hidden="true"></span></div></div>
+              <p class="sd-hint" id="sd-hint">Buscando en caché local y biblioteca AlphaFold DB…</p>
+              <p class="sd-detail mono" id="sd-detail" hidden></p>
+              <p class="sd-job mono" id="sd-job">Job: GARA-CESGA-8F21A9</p>
+            </div>
+            <ol class="flow-keys">
+              <li><span class="fk-t">Ahorro de cómputo</span><span class="fk-d">Reutiliza estructuras de la biblioteca y de AlphaFold DB antes de gastar GPU.</span></li>
+              <li><span class="fk-t">Ejecución automatizada</span><span class="fk-d">Configura, envía y orquesta el trabajo en CESGA sin tocar una terminal.</span></li>
+              <li><span class="fk-t">Análisis integrado</span><span class="fk-d">Estado en vivo, confianza y métricas listas en el mismo visor.</span></li>
+            </ol>
+            <p class="status-caption">Estado en tiempo real.<br><strong>Sin salir de la web.</strong></p>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 8 · VISOR ===================== -->
+  <section class="panel" id="visor" data-flow="visor" data-label="Visor 3D">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner split split--text-first">
+      <div class="col stack">
+        <span class="section-num" data-reveal>05 — El visor</span>
+        <h2 data-reveal data-delay="1" style="font-size:var(--fs-h2)">Un visor 3D interactivo, en Molstar.</h2>
+        <p class="lead lead--sm" data-reveal data-delay="2">Rota, mide, cambia la representación y la coloración. Del cartoon a los átomos, del pLDDT a la carga electrostática.</p>
+        <ul class="flist" data-reveal data-delay="3">
+          <li><span class="b"></span><span><b>Representaciones:</b> cintas, superficie, esferas, licorice, malla.</span></li>
+          <li><span class="b"></span><span><b>Análisis:</b> distancias, contactos, puentes de hidrógeno, regiones flexibles.</span></li>
+          <li><span class="b"></span><span><b>Entorno:</b> iluminación de estudio, ambient occlusion, render 4K.</span></li>
+        </ul>
+      </div>
+      <div style="position:relative">
+        <div class="js-node window" data-reveal data-delay="2">
+          <div class="window__bar">
+            <span class="window__dots"><i></i><i></i><i></i></span>
+            <span class="window__title"><b>GARA</b></span>
+          </div>
+          <img src="assets/cap/03.png" alt="Visor 3D de GARA a nivel atómico" loading="lazy" />
+        </div>
+        <div class="chip" style="position:absolute;left:-26px;bottom:-26px;width:160px;z-index:3" data-reveal data-delay="3">
+          <img src="assets/cap/15.png" alt="Menú Estilo de GARA" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 9 · CONFIANZA ===================== -->
+  <section class="panel" id="confianza" data-flow="confianza" data-label="Confianza">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner split">
+      <div class="js-node conf-card" data-reveal>
+        <div class="conf-card__head">
+          <span class="v grad">53,19</span>
+          <span class="conf-card__meta"><span class="mono">pLDDT global</span><span class="mono muted">Confianza moderada</span></span>
+        </div>
+        <div class="plddt-bar"></div>
+        <div class="plddt-scale"><span>Muy baja</span><span>Baja</span><span>Alta</span><span>Muy alta</span></div>
+        <img class="conf-card__pae" src="assets/cap/pae.png" alt="Matriz de error PAE" />
+        <span class="mono muted conf-card__cap">Matriz PAE · azul = bajo error</span>
+      </div>
+      <div class="col stack">
+        <span class="section-num" data-reveal>06 — La confianza</span>
+        <h2 data-reveal data-delay="1" style="font-size:var(--fs-h2)">Resultados que puedes auditar.</h2>
+        <p class="lead lead--sm" data-reveal data-delay="2">Una predicción sin contexto de confianza no sirve. GARA la acompaña de métricas claras.</p>
+        <ul class="flist" data-reveal data-delay="3">
+          <li><span class="b"></span><span><b>pLDDT</b> por residuo y global, con la escala de color de AlphaFold.</span></li>
+          <li><span class="b"></span><span><b>Matriz PAE</b> para leer la fiabilidad relativa entre dominios.</span></li>
+          <li><span class="b"></span><span><b>AlphaMissense</b> integrado para el impacto de mutaciones.</span></li>
+          <li><span class="b"></span><span><b>Distancias, pI y carga</b>, y exportación de resultados.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 10 · VISIÓN ===================== -->
+  <section class="panel" id="vision" data-flow="vision" data-label="Visión">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner stack mx-auto" style="--s:1.7rem;max-width:1120px">
+      <div class="col stack center mx-auto" style="--s:.85rem;max-width:760px">
+        <span class="section-num" data-reveal>07 — Lo que viene</span>
+        <h2 data-reveal data-delay="1" style="font-size:clamp(1.7rem,1.2rem+2.2vw,2.7rem)">Esto no es el final. Es la base.</h2>
+        <p class="lead" data-reveal data-delay="2">Siguiente paso: <strong>validar con usuarios reales del CiMUS</strong>. Y ~70 funcionalidades de IA y bioinformática en camino para adaptar GARA al contexto de cada grupo. Dos piezas ya en el horizonte:</p>
+      </div>
+      <div class="mock-grid">
+        <div class="js-node window mock" data-reveal data-delay="2">
+          <div class="window__bar">
+            <span class="window__dots"><i></i><i></i><i></i></span>
+            <span class="window__title"><b>GARA</b></span>
+          </div>
+          <div class="mock__body">
+            <div class="mock__eyebrow">Sustitución de residuo · rotámeros</div>
+            <div class="mock__swap">
+              <span class="res res--from">LEU</span>
+              <span class="mock__arrow">→</span>
+              <span class="res res--to">ARG <i>▾</i></span>
+              <span class="mock__pos mono">posición 128</span>
+            </div>
+            <div class="mock__rot">
+              <div class="rot rot--best"><span class="mono">χ₁ 62° · χ₂ 180°</span><span class="tag tag--ok">óptimo</span></div>
+              <div class="rot"><span class="mono">χ₁ −65° · χ₂ 65°</span></div>
+              <div class="rot rot--clash"><span class="mono">χ₁ 180° · χ₂ −60°</span><span class="tag tag--clash">choque estérico</span></div>
+            </div>
+            <div class="mock__foot mono">Criba de mutaciones sin relanzar la predicción en CESGA</div>
+          </div>
+        </div>
+        <div class="js-node window mock" data-reveal data-delay="3">
+          <div class="window__bar">
+            <span class="window__dots"><i></i><i></i><i></i></span>
+            <span class="window__title"><b>GARA</b></span>
+          </div>
+          <div class="mock__body">
+            <div class="mock__eyebrow">Postraduccionales · SER 32</div>
+            <div class="ptm">
+              <div class="ptm__row ptm--on"><span class="ptm__name">Fosforilación</span><span class="ptm__grp mono">+PO₃</span><span class="switch switch--on"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Acetilación</span><span class="ptm__grp mono">+COCH₃</span><span class="switch"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Metilación</span><span class="ptm__grp mono">+CH₃</span><span class="switch"></span></div>
+              <div class="ptm__row"><span class="ptm__name">Ubiquitinación</span><span class="ptm__grp mono">+Ub</span><span class="switch"></span></div>
+            </div>
+            <div class="mock__foot mono">Modela el estado biológico real de la proteína</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 12 · EQUIPO / CIERRE ===================== -->
+  <section class="panel panel--dark" id="equipo" data-flow="equipo" data-label="Equipo">
+    <svg class="flow-layer"></svg>
+    <div class="panel__inner stack mx-auto" style="--s:1.3rem">
+      <div class="col stack center mx-auto" style="--s:1.1rem">
+        <img class="closing-mark" src="assets/logo-mark.png" alt="GARA" data-reveal />
+        <h2 class="closing-thanks" data-reveal data-delay="1" style="font-size:clamp(2rem,1.4rem+2.6vw,3.4rem)">Gracias por vuestro tiempo.</h2>
+      </div>
+      <div class="team">
+        <div class="member" data-reveal data-delay="1"><div class="av">JO</div><h3>Javier Outeiriño Cortés</h3></div>
+        <div class="member" data-reveal data-delay="2"><div class="av">HG</div><h3>Hugo Gómez Randulfe</h3></div>
+        <div class="member" data-reveal data-delay="3"><div class="av">PP</div><h3>Pablo Pardo Cotos</h3></div>
+      </div>
+      <div class="team-collabs" data-reveal data-delay="4">
+        <div class="member member--collab"><div class="av">NS</div><div><h3>Noel Suarez Barro</h3><span class="role">Colaborador</span></div></div>
+        <div class="member member--collab"><div class="av">BR</div><div><h3>Brais Rodríguez Serodio</h3><span class="role">Colaborador</span></div></div>
+      </div>
+      <div class="eco-wrap" data-reveal data-delay="2">
+        <span class="eco-cap mono">Ecosistema</span>
+        <div class="eco-logos">
+          <span class="logo-chip logo-chip--camelia"><img src="assets/logos/camelia.png" alt="Cátedra CAMELIA · USC-Plexus" /></span>
+          <span class="logo-chip"><img src="assets/logos/cesga.png" alt="CESGA — Galicia Supercomputing Center" /></span>
+          <span class="logo-chip"><img src="assets/logos/citius.jpg" alt="CiTIUS — Centro Singular de Investigación en Tecnoloxías Intelixentes" /></span>
+          <span class="logo-chip"><img src="assets/logos/usc.png" alt="Universidade de Santiago de Compostela" /></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="gara/wordmark.js"></script>
+<script src="gara/conductor.js"></script>
+<script src="gara/main.js"></script>
+<script src="gara/intro.js"></script>
+<script src="gara/hero-fx.js"></script>
+<script>
+(function(){
+  // Máquina de estados fiel a la especificación de MolecularProcessingStatus.
+  // Flujo exitoso: RESOLVING -> PENDING_SUBMITTING -> PENDING_QUEUED -> RUNNING -> COMPLETED
+  var STATES=[
+    {label:'BUSCANDO',  color:'#60a5fa',progress:25, bg:'#f8fafc',border:'#e2e8f0',active:true, running:false,hint:'Buscando en caché local y biblioteca AlphaFold DB…', detail:null},
+    {label:'ENVIANDO',  color:'#fbbf24',progress:33, bg:'#f8fafc',border:'#e2e8f0',active:true, running:false,hint:'Enviando trabajo al clúster CESGA…',                 detail:null},
+    {label:'EN COLA',   color:'#fbbf24',progress:50, bg:'#f8fafc',border:'#e2e8f0',active:true, running:false,hint:'Trabajo en cola, esperando recursos CESGA…',         detail:'Inicio estimado en 4 min'},
+    {label:'EJECUTANDO',color:'#e31e24',progress:75, bg:'#f8fafc',border:'#e2e8f0',active:true, running:true, hint:'Predicción del complejo ejecutándose en CESGA…',     detail:'Ejecutando: 00:03:42'},
+    {label:'COMPLETADO',color:'#22c55e',progress:100,bg:'#ecfdf5',border:'#a7f3d0',active:false,running:false,hint:'Predicción completada. La estructura ya está disponible.', detail:null}
+  ];
+  // Secuencia condensada de 12 s (ms entre transiciones): 0-2 / 2-3.8 / 3.8-6.2 / 6.2-10.5 / 10.5-12
+  var DUR=[2000,1800,2400,4300];
+  var HOLD=2000, FADE=300;
+
+  var card=document.getElementById('sd-card');
+  if(!card) return;
+  var dot=document.getElementById('sd-dot');
+  var label=document.getElementById('sd-label');
+  var fill=document.getElementById('sd-fill');
+  var track=document.getElementById('sd-track');
+  var hint=document.getElementById('sd-hint');
+  var det=document.getElementById('sd-detail');
+  var timer=null;
+
+  function replay(el){ el.style.animation='none'; void el.offsetWidth; el.style.animation=''; }
+
+  function render(i){
+    var s=STATES[i];
+    // Salida del texto anterior (opacidad 0 en 120 ms), luego intercambio + entrada.
+    label.classList.add('sd-swap'); hint.classList.add('sd-swap');
+    setTimeout(function(){
+      // Color y fondo cambian en 250 ms; la barra anima su anchura en 700 ms.
+      card.style.background=s.bg;
+      card.style.borderColor=s.border;
+      card.style.setProperty('--sd-color',s.color);
+      dot.className='sd-dot'+(s.active?' active':'');
+      fill.style.width=s.progress+'%';
+      fill.style.background=s.color;
+      fill.classList.toggle('running', s.running);
+      track.setAttribute('aria-valuenow', s.progress);
+      label.textContent=s.label;
+      hint.textContent=s.hint;
+      if(s.detail){ det.textContent=s.detail; det.hidden=false; } else det.hidden=true;
+      label.classList.remove('sd-swap'); hint.classList.remove('sd-swap');
+      replay(label); replay(hint);
+      var done = s.label==='COMPLETADO';
+      card.classList.toggle('is-completed', done);
+    },120);
+  }
+
+  function schedule(i){
+    clearTimeout(timer);
+    if(i < STATES.length-1){
+      timer=setTimeout(function(){ render(i+1); schedule(i+1); }, DUR[i]);
+    } else {
+      // COMPLETED visible, luego fundido y reinicio (sin saltar de verde a azul en seco).
+      timer=setTimeout(function(){
+        card.classList.add('sd-fade');
+        setTimeout(function(){
+          card.classList.remove('sd-fade','is-completed');
+          render(0); schedule(0);
+        }, FADE);
+      }, HOLD);
+    }
+  }
+
+  function start(){ render(0); schedule(0); }
+  if(document.readyState!=='loading') start();
+  else document.addEventListener('DOMContentLoaded', start);
+})();
+</script>
+</body>
+</html>
+
